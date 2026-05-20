@@ -1,0 +1,113 @@
+﻿@model Cartify.Models.Order
+
+@{
+    ViewData["Title"] = "Update Order Status";
+}
+
+<div class="container mt-4">
+
+    <div class="admin-form-card p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="admin-form-title mb-0">
+                Update Order Status
+            </h2>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <!-- ORDER INFO -->
+        <div class="mb-4 p-3 rounded-3 bg-light">
+
+            <p class="mb-1">
+                <strong>Order ID:</strong> #@Model.Id
+            </p>
+
+            <p class="mb-1">
+                <strong>Customer:</strong> @Model.CustomerName
+            </p>
+
+            <p class="mb-0">
+                <strong>Current Status:</strong>
+
+                @switch (Model.Status)
+                {
+                    case "Pending":
+                        <span class="badge bg-warning text-dark">Pending</span>
+                        break;
+
+                    case "Processing":
+                        <span class="badge bg-info">Processing</span>
+                        break;
+
+                    case "Shipped":
+                        <span class="badge bg-primary">Shipped</span>
+                        break;
+
+                    case "Delivered":
+                        <span class="badge bg-success">Delivered</span>
+                        break;
+
+                    case "Cancelled":
+                        <span class="badge bg-danger">Cancelled</span>
+                        break;
+
+                    default:
+                        <span class="badge bg-secondary">Unknown</span>
+                        break;
+                }
+
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+        <form asp-action="UpdateStatus">
+
+            <input type="hidden" asp-for="Id" />
+
+            <!-- STATUS SELECT -->
+            <div class="mb-4">
+
+                <label class="form-label fw-semibold">
+                    Change Status
+                </label>
+
+                <select asp-for="Status"
+                        class="form-select">
+
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+                <small class="text-muted">
+                    Update order lifecycle carefully — customers will see this status.
+                </small>
+
+            </div>
+
+            <!-- ACTION -->
+            <button type="submit"
+                    class="btn btn-cartify w-100">
+
+                Update Status
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,131 @@
+﻿@model Cartify.Models.Order
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-5">
+
+    <h1 class="page-title mb-5">
+        Checkout
+    </h1>
+
+    <div class="checkout-wrapper">
+
+        <div class="row g-5">
+
+            <!-- FORM -->
+            <div class="col-lg-7">
+
+                <div class="checkout-card p-4 bg-white shadow-sm">
+
+                    <h3 class="fw-bold mb-4">
+                        Shipping Information
+                    </h3>
+
+                    <form asp-action="Checkout" method="post">
+
+                        <!-- NAME -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Full Name
+                            </label>
+
+                            <input asp-for="CustomerName"
+                                   class="form-control form-control-lg" />
+
+                            <span asp-validation-for="CustomerName"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+                        <!-- ADDRESS -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Address
+                            </label>
+
+                            <textarea asp-for="Address"
+                                      class="form-control form-control-lg"
+                                      rows="4"></textarea>
+
+                            <span asp-validation-for="Address"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Phone Number
+                            </label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control form-control-lg" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger small"></span>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button type="submit"
+                                class="btn btn-cartify btn-lg w-100">
+
+                            Place Order
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="col-lg-5">
+
+                <div class="checkout-summary p-4 bg-white shadow-sm">
+
+                    <h3 class="fw-bold mb-3">
+                        Order Summary
+                    </h3>
+
+                    <p class="checkout-info mb-4">
+                        Review your order before placing it. Make sure shipping details are correct.
+                    </p>
+
+                    <div class="checkout-features">
+
+                        <div class="feature-item mb-2">
+                            ✔ Premium Quality Products
+                        </div>
+
+                        <div class="feature-item mb-2">
+                            ✔ Fast Order Processing
+                        </div>
+
+                        <div class="feature-item mb-2">
+                            ✔ Trusted Tech Store
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="checkout-info small">
+                        Secure checkout powered by Cartify system
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

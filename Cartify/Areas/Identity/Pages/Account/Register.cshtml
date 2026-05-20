@@ -1,0 +1,51 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">
+            Create Account
+        </h2>
+
+        <form method="post">
+
+            <div class="mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control auth-input"
+                       placeholder="Email" />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control auth-input"
+                       placeholder="Password" />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.ConfirmPassword"
+                       class="form-control auth-input"
+                       placeholder="Confirm Password" />
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Register
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+
+            <a asp-page="./Login" class="btn btn-outline-primary w-100">
+                Already have an account?
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

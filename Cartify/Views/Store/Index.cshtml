@@ -1,0 +1,155 @@
+﻿@model IEnumerable<Cartify.Models.Product>
+
+@{
+    ViewData["Title"] = "Store";
+}
+
+<div class="hero-section text-center mb-5">
+
+    <h1 class="hero-title">
+        Welcome to Cartify
+    </h1>
+
+    <p class="hero-subtitle mt-3">
+        Discover premium tech accessories at affordable prices.
+    </p>
+
+</div>
+
+<div class="container mt-4">
+
+    <form method="get" asp-controller="Store" asp-action="Index" class="row g-2 mb-4">
+
+        <!-- Search -->
+        <div class="col-md-5">
+            <input type="text"
+                   name="searchString"
+                   value="@Context.Request.Query["searchString"]"
+                   class="form-control"
+                   placeholder="Search products..." />
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-4">
+            <select name="categoryId" class="form-select">
+                <option value="">All Categories</option>
+
+                @foreach (var cat in ViewBag.Categories)
+                {
+                    <option value="@cat.Id"
+                            selected="@(ViewBag.SelectedCategory == cat.Id)">
+                        @cat.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Button -->
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-cartify w-100">
+                Filter Products
+            </button>
+        </div>
+
+    </form>
+
+    <h2 class="page-title mb-4">Our Products</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+
+            <h4 class="text-muted">
+                No products found
+            </h4>
+
+            <p class="text-muted">
+                Try adjusting your search or filters
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var product in Model)
+            {
+                <div class="col-md-3 col-sm-6 mb-4">
+
+                    <div class="card cartify-card h-100">
+
+                        <img src="@product.ImageUrl"
+                             class="card-img-top product-img"
+                             style="object-fit:cover; height:180px;" />
+
+                        <div class="card-body d-flex flex-column overflow-hidden">
+
+                            <h5 class="fw-bold mb-1 text-truncate"
+                                title="@product.Name">
+                                @product.Name
+                            </h5>
+
+                            <p class="text-muted small mb-1">
+                                @product.Category?.Name
+                            </p>
+
+                            <h5 class="product-price mb-2">
+                                Rs @product.Price
+                            </h5>
+
+                            <!-- STOCK BADGE -->
+                            @if (product.StockQuantity <= 0)
+                            {
+                                <span class="badge bg-danger mb-2 w-fit">
+                                    Out of Stock
+                                </span>
+                            }
+                            else if (product.StockQuantity < 5)
+                            {
+                                <span class="badge bg-warning text-dark mb-2 w-fit">
+                                    Only @product.StockQuantity left
+                                </span>
+                            }
+
+                            <div class="mt-auto">
+
+                                <a asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-outline-primary btn-sm">
+
+                                    View Details
+
+                                </a>
+
+                                @if (product.StockQuantity > 0)
+                                {
+                                    <a asp-controller="Store"
+                                           asp-action="AddToCart"
+                                           asp-route-id="@product.Id"
+                                           class="btn btn-cartify btn-sm ms-1">
+
+                                        Add to Cart
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary btn-sm" disabled>
+                                        Out of Stock
+                                    </button>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

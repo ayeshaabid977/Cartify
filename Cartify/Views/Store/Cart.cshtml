@@ -1,0 +1,145 @@
+﻿@model List<Cartify.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+
+    decimal total = Model.Sum(item => item.Price * item.Quantity);
+}
+
+<div class="container mt-5">
+
+    <h1 class="page-title mb-5">
+        Shopping Cart
+    </h1>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="empty-cart text-center py-5">
+
+            <h3 class="fw-bold">
+                Your cart is empty
+            </h3>
+
+            <p class="text-muted mt-3">
+                Add some products to continue shopping.
+            </p>
+
+            <a asp-controller="Store"
+               asp-action="Index"
+               class="btn btn-cartify mt-3">
+
+                Browse Products
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            <!-- CART ITEMS -->
+            <div class="col-lg-8">
+
+                @foreach (var item in Model)
+                {
+                    <div class="cart-item-card mb-4 p-3 shadow-sm bg-white">
+
+                        <div class="row align-items-center">
+
+                            <!-- IMAGE -->
+                            <div class="col-md-3 text-center">
+
+                                <img src="@item.ImageUrl"
+                                     class="cart-product-image"
+                                     style="height:90px; object-fit:contain;" />
+
+                            </div>
+
+                            <!-- INFO -->
+                            <div class="col-md-5">
+
+                                <h5 class="fw-bold mb-2">
+                                    @item.ProductName
+                                </h5>
+
+                                <span class="text-muted d-block mb-1">
+                                    Quantity: <strong>@item.Quantity</strong>
+                                </span>
+
+                                <span class="text-muted">
+                                    Unit Price: Rs @item.Price
+                                </span>
+
+                            </div>
+
+                            <!-- ACTION -->
+                            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                                <h5 class="fw-bold mb-3 product-price">
+                                    Rs @(item.Price * item.Quantity)
+                                </h5>
+
+                                <a asp-action="RemoveFromCart"
+                                   asp-route-id="@item.ProductId"
+                                   class="btn btn-danger btn-sm">
+
+                                    Remove
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="col-lg-4">
+
+                <div class="cart-summary-card p-4 shadow-sm bg-white">
+
+                    <h3 class="fw-bold mb-4">
+                        Order Summary
+                    </h3>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>Total Items</span>
+
+                        <span class="fw-bold">
+                            @Model.Sum(x => x.Quantity)
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4">
+
+                        <span>Total Amount</span>
+
+                        <span class="fw-bold product-price">
+                            Rs @total
+                        </span>
+
+                    </div>
+
+                    <hr />
+
+                    <a asp-action="Checkout"
+                       class="btn btn-cartify w-100">
+
+                        Proceed to Checkout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,199 @@
+﻿@model IEnumerable<Cartify.Models.Order>
+
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="admin-page-header">
+
+        <h1 class="admin-title">
+            My Dashboard
+        </h1>
+
+    </div>
+
+    <!-- USER PROFILE -->
+    <div class="admin-card mb-4 p-4">
+
+        <div class="d-flex align-items-center gap-4">
+
+            <!-- AVATAR -->
+            <div class="user-avatar">
+                @ViewBag.FirstLetter
+            </div>
+
+            <!-- USER INFO -->
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    Welcome Back 👋
+                </h4>
+
+                <p class="text-muted mb-0">
+                    @ViewBag.UserEmail
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="dashboard-card dashboard-primary">
+
+                <h3>@ViewBag.TotalOrders</h3>
+
+                <p class="mb-0">Total Orders</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="dashboard-card dashboard-success">
+
+                <h3>Rs @ViewBag.TotalSpent</h3>
+
+                <p class="mb-0">Total Spent</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ORDERS -->
+    <div class="admin-card p-4">
+
+        <h4 class="fw-bold mb-3">
+            My Orders
+        </h4>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+
+                <h5 class="text-muted">
+                    No orders yet
+                </h5>
+
+                <p class="text-muted">
+                    Start shopping to see your orders here
+                </p>
+
+                <a asp-controller="Store"
+                       asp-action="Index"
+                       class="btn btn-cartify mt-2">
+
+                    Browse Products
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="admin-table table align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @(order.OrderDate.ToString("dd MMM yyyy"))
+                                </td>
+
+                                <td class="product-price">
+                                    Rs @order.TotalAmount
+                                </td>
+
+                                <td>
+
+                                    @if (order.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    }
+                                    else if (order.Status == "Processing")
+                                    {
+                                        <span class="badge bg-info">Processing</span>
+                                    }
+                                    else if (order.Status == "Shipped")
+                                    {
+                                        <span class="badge bg-primary">Shipped</span>
+                                    }
+                                    else if (order.Status == "Delivered")
+                                    {
+                                        <span class="badge bg-success">Delivered</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Cancelled</span>
+                                    }
+
+                                </td>
+
+                                <td class="d-flex gap-2">
+
+                                    <a asp-action="Details"
+                                           asp-route-id="@order.Id"
+                                           class="btn btn-sm btn-dark">
+
+                                        Details
+
+                                    </a>
+
+                                    @if (order.Status == "Pending" || order.Status == "Processing")
+                                    {
+                                        <a asp-action="CancelOrder"
+                                               asp-route-id="@order.Id"
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Cancel this order?')">
+
+                                            Cancel
+
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,181 @@
+﻿@model Cartify.Models.Product
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container mt-4">
+
+    <div class="admin-form-card p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="admin-form-title mb-0">
+                Create Product
+            </h2>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <!-- VALIDATION -->
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <form asp-action="Create"
+              enctype="multipart/form-data">
+
+            <!-- PRODUCT NAME -->
+            <div class="mb-4">
+
+                <label asp-for="Name"
+                       class="form-label fw-semibold">
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-4">
+
+                <label asp-for="Description"
+                       class="form-label fw-semibold">
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                              rows="5">
+                </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- PRICE + STOCK -->
+                <div class="row">
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="Price"
+                               class="form-label fw-semibold">
+                        </label>
+
+                        <input asp-for="Price"
+                               class="form-control" />
+
+                        <span asp-validation-for="Price"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+
+                        <label asp-for="StockQuantity"
+                               class="form-label fw-semibold">
+                        </label>
+
+                        <input asp-for="StockQuantity"
+                               class="form-control"
+                               type="number"
+                               min="0" />
+
+                        <span asp-validation-for="StockQuantity"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="mb-4">
+
+                    <label asp-for="CategoryId"
+                           class="form-label fw-semibold">
+                        Category
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            class="form-select"
+                            asp-items="ViewBag.CategoryId">
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- IMAGE -->
+                <div class="mb-5">
+
+                    <label class="form-label fw-semibold">
+                        Product Image
+                    </label>
+
+                    <input type="file"
+                           name="imageFile"
+                           accept="image/*"
+                           class="form-control" />
+
+                    <small class="text-muted">
+                        Upload a high-quality product image
+                    </small>
+
+                </div>
+
+                <!-- AVAILABILITY -->
+                <div class="form-check mb-4">
+
+                    <input asp-for="IsAvailable"
+                           class="form-check-input" />
+
+                    <label asp-for="IsAvailable"
+                           class="form-check-label fw-semibold">
+
+                        Product Available for Customers
+
+                    </label>
+
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit"
+                        class="btn btn-cartify w-100">
+
+                    Create Product
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }

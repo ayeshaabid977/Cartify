@@ -1,0 +1,78 @@
+﻿@model Cartify.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container mt-4">
+
+    <div class="admin-form-card p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="admin-form-title mb-0">
+                Category Details
+            </h2>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <!-- CATEGORY AVATAR -->
+        <div class="text-center mb-4">
+
+            <div class="rounded-circle bg-dark text-white d-inline-flex justify-content-center align-items-center shadow-sm"
+                 style="width:100px;
+                height:100px;
+                font-size:2.5rem;
+                font-weight:700;">
+
+                @Model.Name.Substring(0, 1).ToUpper()
+
+            </div>
+
+        </div>
+
+        <!-- CATEGORY INFO -->
+        <div class="text-center mb-5">
+
+            <h3 class="fw-bold">
+                @Model.Name
+            </h3>
+
+            <p class="text-muted">
+                Category in Cartify Store
+            </p>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="d-flex justify-content-center gap-3">
+
+            <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-cartify">
+
+                Edit Category
+
+            </a>
+
+            <a asp-action="Delete"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-danger">
+
+                Delete Category
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

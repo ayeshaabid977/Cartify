@@ -1,0 +1,72 @@
+﻿@model Cartify.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-4">
+
+    <div class="admin-form-card p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="admin-form-title mb-0">
+                Create Category
+            </h2>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <!-- VALIDATION -->
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <form asp-action="Create">
+
+            <!-- NAME -->
+            <div class="mb-4">
+
+                <label asp-for="Name"
+                       class="form-label fw-semibold">
+
+                    Category Name
+
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Enter category name..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger small">
+                </span>
+
+            </div>
+
+            <!-- BUTTON -->
+            <button type="submit"
+                    class="btn btn-cartify w-100">
+
+                Create Category
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

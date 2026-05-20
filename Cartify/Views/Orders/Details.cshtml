@@ -1,0 +1,183 @@
+﻿@model Cartify.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+
+    <div class="admin-form-card p-4">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-start mb-4">
+
+            <div>
+
+                <h2 class="admin-form-title mb-1">
+                    Order Details
+                </h2>
+
+                <small class="text-muted">
+                    Order #@Model.Id
+                </small>
+
+            </div>
+
+            <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+        <!-- STATUS -->
+        <div class="mb-4">
+
+            <h6 class="fw-semibold mb-2">
+                Status
+            </h6>
+
+            @switch (Model.Status)
+            {
+                case "Pending":
+                    <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                    break;
+
+                case "Processing":
+                    <span class="badge bg-info px-3 py-2">Processing</span>
+                    break;
+
+                case "Shipped":
+                    <span class="badge bg-primary px-3 py-2">Shipped</span>
+                    break;
+
+                case "Delivered":
+                    <span class="badge bg-success px-3 py-2">Delivered</span>
+                    break;
+
+                case "Cancelled":
+                    <span class="badge bg-danger px-3 py-2">Cancelled</span>
+                    break;
+
+                default:
+                    <span class="badge bg-secondary px-3 py-2">Unknown</span>
+                    break;
+            }
+
+        </div>
+
+        <hr />
+
+        <!-- CUSTOMER INFO -->
+        <div class="mb-4">
+
+            <h5 class="fw-bold mb-3">
+                Customer Information
+            </h5>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <p class="mb-2">
+                        <strong>Name:</strong> @Model.CustomerName
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Phone:</strong> @Model.PhoneNumber
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="mb-2">
+                        <strong>Email:</strong> @Model.UserEmail
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy")
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="mb-0 mt-2">
+                <strong>Address:</strong> @Model.Address
+            </p>
+
+        </div>
+
+        <hr />
+
+        <!-- ITEMS -->
+        <h5 class="fw-bold mb-3">
+            Order Items
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="admin-table table align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+
+                            <td class="fw-semibold">
+                                @item.ProductName
+                            </td>
+
+                            <td>
+                                Rs @item.Price
+                            </td>
+
+                            <td>
+                                @item.Quantity
+                            </td>
+
+                            <td class="product-price fw-bold">
+                                Rs @(item.Price* item.Quantity)
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <hr />
+
+        <!-- TOTAL -->
+        <div class="text-end">
+
+            <h4 class="fw-bold">
+                Grand Total:
+                <span class="product-price">
+                    Rs @Model.TotalAmount
+                </span>
+            </h4>
+
+        </div>
+
+    </div>
+
+</div>

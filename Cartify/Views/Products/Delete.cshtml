@@ -1,0 +1,27 @@
+﻿@model Cartify.Models.Product
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="admin-form-card text-center">
+
+    <h3 class="mb-3">Are you sure?</h3>
+
+    <p>This action cannot be undone.</p>
+
+    <form asp-action="Delete">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

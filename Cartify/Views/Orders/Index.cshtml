@@ -1,0 +1,178 @@
+﻿@model IEnumerable<Cartify.Models.Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="admin-page-header mb-4">
+
+        <h1 class="admin-title">
+            Order Management
+        </h1>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="admin-card p-4">
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="text-center py-5">
+
+                <h5 class="text-muted">
+                    No orders found
+                </h5>
+
+                <p class="text-muted">
+                    Orders will appear here once customers start purchasing.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <form method="get" class="row g-2 mb-3">
+
+                <!-- SEARCH -->
+                <div class="col-md-5">
+                    <input type="text"
+                           name="searchString"
+                           value="@Context.Request.Query["searchString"]"
+                           class="form-control"
+                           placeholder="Search customer..." />
+                </div>
+
+                <!-- STATUS -->
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+
+                        <option value="">All Status</option>
+
+                        <option value="Pending" selected="@(ViewBag.SelectedStatus == "Pending")">Pending</option>
+                        <option value="Processing" selected="@(ViewBag.SelectedStatus == "Processing")">Processing</option>
+                        <option value="Shipped" selected="@(ViewBag.SelectedStatus == "Shipped")">Shipped</option>
+                        <option value="Delivered" selected="@(ViewBag.SelectedStatus == "Delivered")">Delivered</option>
+                        <option value="Cancelled" selected="@(ViewBag.SelectedStatus == "Cancelled")">Cancelled</option>
+
+                    </select>
+                </div>
+
+                <!-- BUTTON -->
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100">
+                        Filter
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+
+                <table class="admin-table table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <!-- CUSTOMER -->
+                                <td class="fw-semibold">
+                                    @item.CustomerName
+                                </td>
+
+                                <!-- DATE -->
+                                <td class="text-muted">
+                                    @item.OrderDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <!-- TOTAL -->
+                                <td class="product-price fw-bold">
+                                    Rs @item.TotalAmount
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    @switch (item.Status)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                                            break;
+
+                                        case "Processing":
+                                            <span class="badge bg-info px-3 py-2">Processing</span>
+                                            break;
+
+                                        case "Shipped":
+                                            <span class="badge bg-primary px-3 py-2">Shipped</span>
+                                            break;
+
+                                        case "Delivered":
+                                            <span class="badge bg-success px-3 py-2">Delivered</span>
+                                            break;
+
+                                        case "Cancelled":
+                                            <span class="badge bg-danger px-3 py-2">Cancelled</span>
+                                            break;
+
+                                        default:
+                                            <span class="badge bg-secondary px-3 py-2">Unknown</span>
+                                            break;
+                                    }
+
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+
+                                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+
+                                        <a asp-action="Details"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-dark">
+
+                                            View
+
+                                        </a>
+
+                                        <a asp-action="UpdateStatus"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-primary">
+
+                                            Update
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>

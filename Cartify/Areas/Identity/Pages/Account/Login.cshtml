@@ -1,0 +1,46 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <h2 class="auth-title">
+            Welcome Back
+        </h2>
+
+        <form method="post">
+
+            <div class="mb-3">
+                <input asp-for="Input.Email"
+                       class="form-control auth-input"
+                       placeholder="Email" />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.Password"
+                       class="form-control auth-input"
+                       placeholder="Password" />
+            </div>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+
+            <a asp-page="./Register" class="btn btn-outline-primary w-100">
+                Create new account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,158 @@
+﻿@model Cartify.Models.Order
+
+@{
+    ViewData["Title"] = "Order Invoice";
+}
+
+<div class="container mt-4">
+
+    <!-- SUCCESS HEADER -->
+    <div class="text-center mb-4">
+
+        <h1 class="text-success fw-bold">
+            ✓ Order Placed Successfully!
+        </h1>
+
+        <p class="text-muted">
+            Thank you for shopping with Cartify
+        </p>
+
+    </div>
+
+    <!-- INVOICE CARD -->
+    <div class="admin-card p-4 bg-white shadow-sm">
+
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">Invoice</h4>
+
+                <p class="text-muted mb-0">
+                    Order #@Model.Id
+                </p>
+
+            </div>
+
+            <div>
+
+                <span class="badge bg-warning text-dark">
+                    @Model.Status
+                </span>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <!-- CUSTOMER INFO -->
+        <div class="mb-3">
+
+            <p class="mb-1">
+                <strong>Name:</strong> @Model.CustomerName
+            </p>
+
+            <p class="mb-1">
+                <strong>Email:</strong> @(Model.UserEmail ?? "Guest User")
+            </p>
+
+            <p class="mb-1">
+                <strong>Address:</strong> @Model.Address
+            </p>
+
+            <p class="mb-1">
+                <strong>Phone:</strong> @Model.PhoneNumber
+            </p>
+
+            <p class="mb-0 text-muted">
+                Date: @(Model.OrderDate.ToString("dd MMM yyyy"))
+            </p>
+
+        </div>
+
+        <hr />
+
+        <!-- ITEMS -->
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-center">Price</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-end">Total</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@item.ProductName</strong>
+                            </td>
+
+                            <td class="text-center">
+                                Rs @item.Price
+                            </td>
+
+                            <td class="text-center">
+                                @item.Quantity
+                            </td>
+
+                            <td class="text-end fw-semibold">
+                                Rs @(item.Price* item.Quantity)
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <hr />
+
+        <!-- TOTAL -->
+        <div class="text-end">
+
+            <h4 class="fw-bold">
+                Grand Total: Rs @Model.TotalAmount
+            </h4>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="mt-4 d-flex gap-2 justify-content-end flex-wrap">
+
+            <a asp-controller="Dashboard"
+                   asp-action="Index"
+                   class="btn btn-outline-primary">
+
+                View Orders
+
+            </a>
+
+            <a asp-controller="Store"
+                   asp-action="Index"
+                   class="btn btn-cartify">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,190 @@
+﻿@model List<Cartify.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="admin-page-header mb-4">
+
+        <h1 class="admin-title">
+            Admin Dashboard
+        </h1>
+
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card dashboard-primary">
+
+                <h3>@ViewBag.TotalProducts</h3>
+
+                <p class="mb-0">
+                    Products
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card dashboard-success">
+
+                <h3>@ViewBag.TotalCategories</h3>
+
+                <p class="mb-0">
+                    Categories
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card dashboard-warning">
+
+                <h3>@ViewBag.TotalOrders</h3>
+
+                <p class="mb-0">
+                    Orders
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="dashboard-card dashboard-dark">
+
+                <h3>Rs @ViewBag.TotalRevenue</h3>
+
+                <p class="mb-0">
+                    Revenue
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT ORDERS -->
+    <div class="admin-card p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+            <h4 class="fw-bold mb-0">
+                Recent Orders
+            </h4>
+
+            <a asp-controller="Orders"
+                   asp-action="Index"
+                   class="btn btn-outline-primary btn-sm">
+
+                View All Orders
+
+            </a>
+
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="text-center py-5">
+
+                <h5 class="text-muted">
+                    No recent orders found
+                </h5>
+
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="admin-table table align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td class="fw-semibold">
+                                    @item.CustomerName
+                                </td>
+
+                                <td>
+                                    @(item.OrderDate.ToString("dd MMM yyyy"))
+                                </td>
+
+                                <td class="product-price">
+                                    Rs @item.TotalAmount
+                                </td>
+
+                                <td>
+
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                    else if (item.Status == "Processing")
+                                    {
+                                        <span class="badge bg-info">
+                                            Processing
+                                        </span>
+                                    }
+                                    else if (item.Status == "Shipped")
+                                    {
+                                        <span class="badge bg-primary">
+                                            Shipped
+                                        </span>
+                                    }
+                                    else if (item.Status == "Delivered")
+                                    {
+                                        <span class="badge bg-success">
+                                            Delivered
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Cancelled
+                                        </span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>
